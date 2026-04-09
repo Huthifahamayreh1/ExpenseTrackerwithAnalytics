@@ -1,0 +1,246 @@
+.main-header {
+  display: flex;
+  justify-content: center;
+  padding: 1.2rem 2rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  transition: all 0.3s ease;
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: #e0e7ff;
+  display: grid;
+  place-items: center;
+}
+
+.finance-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 4px;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: #0f172a;
+}
+
+.brand-text span {
+  color: #6366f1;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+}
+
+.nav-link.nav-action {
+  padding: 0.55rem 1rem;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 12px 24px rgba(79, 70, 229, 0.12);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link.nav-action::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link.nav-action:hover::before {
+  left: 100%;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.status-indicator {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.9rem;
+  background: #ecfdf5;
+  border-radius: 999px;
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.status-indicator.online {
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+.date-display {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #64748b;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-nav {
+    justify-content: space-between;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .date-display {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
+    padding: 0.9rem 0 0 0;
+    margin-top: 0.5rem;
+  }
+}
+
+/* 🌙 Dark Mode Styles 🌙 */
+:host-context(body.dark-theme) .main-header {
+  background-color: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+:host-context(body.dark-theme) .brand-text h1 {
+  color: #f1f5f9;
+}
+
+:host-context(body.dark-theme) .brand-text span {
+  color: #8b5cf6;
+}
+
+:host-context(body.dark-theme) .tagline {
+  color: #94a3b8;
+}
+
+:host-context(body.dark-theme) .nav-link {
+  color: #cbd5e1;
+}
+
+:host-context(body.dark-theme) .nav-link:hover,
+:host-context(body.dark-theme) .nav-link:focus-visible {
+  color: #a78bfa;
+}
+
+:host-context(body.dark-theme) .nav-link.nav-action {
+  background: #8b5cf6;
+}
+
+:host-context(body.dark-theme) .nav-link.nav-action:hover,
+:host-context(body.dark-theme) .nav-link.nav-action:focus-visible {
+  background: #7c3aed;
+}
+
+:host-context(body.dark-theme) .nav-item {
+  color: #cbd5e1;
+}
+
+:host-context(body.dark-theme) .label {
+  color: #94a3b8;
+}
+
+:host-context(body.dark-theme) .status-indicator {
+  background: #166534;
+  color: #dcfce7;
+}
+
+:host-context(body.dark-theme) .date-display {
+  color: #94a3b8;
+  border-left: 1px solid #334155;
+}
+
+:host-context(body.dark-theme) .date-display {
+  border-top: 1px solid #334155;
+}

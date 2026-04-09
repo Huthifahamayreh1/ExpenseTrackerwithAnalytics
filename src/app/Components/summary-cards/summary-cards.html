@@ -1,1 +1,16 @@
-<p>summary-cards works!</p>
+<div class="summary-grid">
+  <div class="card balance">
+    <h3>Total Balance</h3>
+    <p>{{ balance$ | async | currency:'JOD' }}</p>
+  </div>
+
+  <div class="card income">
+    <h3>Total Income</h3>
+    <p>+ {{ totalIncome$ | async | currency:'JOD' }}</p>
+  </div>
+
+  <div class="card expenses">
+    <h3>Total Expenses</h3>
+    <p>- {{ totalExpense$ | async | currency:'JOD' }}</p>
+  </div>
+</div>

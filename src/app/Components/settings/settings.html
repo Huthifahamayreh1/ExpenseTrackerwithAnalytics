@@ -1,0 +1,38 @@
+<div class="settings-wrapper">
+  <div class="header">
+    <h1>Settings</h1>
+    <p>Manage your account and app preferences</p>
+  </div>
+
+  <form [formGroup]="settingsForm">
+    <div class="section">
+      <h3>General Preferences</h3>
+      <div class="row">
+        <label>Currency</label>
+        <select formControlName="currency">
+          <option value="JOD">JOD - Jordanian Dinar</option>
+          <option value="USD">USD - US Dollar</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Appearance</h3>
+      <div class="row flex-row">
+        <div>
+          <label>Dark Mode</label>
+          <p class="sub-text">Switch between light and dark themes</p>
+        </div>
+        <input type="checkbox" formControlName="darkMode" class="toggle">
+      </div>
+    </div>
+
+    <div class="section danger">
+      <h3>Danger Zone</h3>
+      <p>Resetting will delete every transaction from your history.</p>
+      <button type="button" (click)="onClearAll()" class="btn-clear">
+        Clear All Data
+      </button>
+    </div>
+  </form>
+</div>

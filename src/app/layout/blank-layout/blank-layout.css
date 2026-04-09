@@ -1,0 +1,14 @@
+.blank-content {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: radial-gradient(circle at top center, rgba(99, 102, 241, 0.14), transparent 30%), var(--bg);
+}
+
+@media (max-width: 768px) {
+  .blank-content {
+    padding: 2rem 1rem;
+  }
+}

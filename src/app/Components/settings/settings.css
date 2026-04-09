@@ -1,0 +1,99 @@
+.settings-wrapper {
+  max-width: 650px;
+  margin: 3rem auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
+}
+
+.settings-wrapper:hover {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.flex-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sub-text {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.btn-clear {
+  margin-top: 1rem;
+  background: #fee2e2;
+  color: #ef4444;
+  border: 1px solid #fecaca;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-clear:hover {
+  background: #ef4444;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+}
+
+input[type="checkbox"].toggle {
+  width: 50px;
+  height: 24px;
+  appearance: none;
+  background: #e2e8f0;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+input[type="checkbox"].toggle:checked {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+input[type="checkbox"].toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+input[type="checkbox"].toggle:checked::after {
+  transform: translateX(26px);
+}
+
+/* 🌙 Dark Mode Global Styles 🌙 */
+:host-context(body.dark-theme) .settings-wrapper {
+  background: #1e293b;
+  color: white;
+}
+
+:host-context(body.dark-theme) .sub-text {
+  color: #94a3b8;
+}
+
+:host-context(body.dark-theme) select {
+  background: #334155;
+  color: white;
+  border-color: #475569;
+}

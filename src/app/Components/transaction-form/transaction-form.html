@@ -1,1 +1,77 @@
-<p>transaction-form works!</p>
+<div class="form-container">
+  <h2>Add Transaction</h2>
+
+  <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+
+@if (showSuccessMessage) {
+  <div class="success-toast">
+    <span class="icon">✅</span>
+    <p>Transaction added successfully!</p>
+  </div>
+}    
+    <div class="field">
+      <label for="title">Description</label>
+      <input 
+        id="title" 
+        type="text" 
+        formControlName="title" 
+        placeholder="e.g. Weekly Groceries"
+      >
+      @if (transactionForm.get('title')?.invalid && transactionForm.get('title')?.touched) {
+        <span class="error-msg">Title is required (min 3 chars)</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="amount">Amount (JOD)</label>
+      <input 
+        id="amount" 
+        type="number" 
+        formControlName="amount" 
+        placeholder="0.00"
+      >
+      @if (transactionForm.get('amount')?.invalid && transactionForm.get('amount')?.touched) {
+        <span class="error-msg">Please enter a valid amount</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="type">Transaction Type</label>
+      <select id="type" formControlName="type">
+        <option value="income">Income (+)</option>
+        <option value="expense">Expense (-)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="category">
+        <option value="" disabled>Select a category</option>
+        <option value="Food">Food & Drinks</option>
+        <option value="Rent">Housing/Rent</option>
+        <option value="Salary">Salary</option>
+        <option value="Transport">Transportation</option>
+        <option value="Shopping">Shopping</option>
+      </select>
+      @if (transactionForm.get('category')?.invalid && transactionForm.get('category')?.touched) {
+        <span class="error-msg">Category is required</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="date">Date</label>
+      <input
+        id="date"
+        type="date"
+        formControlName="date"
+      >
+      @if (transactionForm.get('date')?.invalid && transactionForm.get('date')?.touched) {
+        <span class="error-msg">Date is required</span>
+      }
+    </div>
+
+    <button type="submit" [disabled]="transactionForm.invalid">
+      Save Transaction
+    </button>
+  </form>
+</div>

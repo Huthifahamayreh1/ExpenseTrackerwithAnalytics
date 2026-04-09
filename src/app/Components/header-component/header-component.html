@@ -1,0 +1,31 @@
+<header class="main-header">
+  <div class="header-content">
+    <div class="logo-section">
+      <div class="logo-icon">
+        <i class="finance-icon"></i> </div>
+      <div class="brand-text">
+        <h1>Finance<span>Flow</span></h1>
+        <p class="tagline">Smart Analytics Dashboard</p>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+        
+       <div class="nav-links">
+        <a routerLink="/dashboard" class="nav-link">Dashboard</a>
+        <a routerLink="/transactions" class="nav-link">Transactions</a>
+        <a routerLink="/analytics" class="nav-link">Analytics</a>
+        <a routerLink="/settings" class="nav-link">Settings</a>
+        <a routerLink="/add-transaction" class="nav-link nav-action">Add Transaction</a>
+      </div>
+      <div class="nav-item">
+        <span class="label">Status:</span>
+        <span class="status-indicator online">Active</span>
+        
+      </div>
+      <div class="nav-item date-display">
+        {{ currentDate | date:'fullDate' }}
+      </div>
+    </nav>
+  </div>
+</header>

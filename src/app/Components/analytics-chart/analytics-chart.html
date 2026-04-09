@@ -1,1 +1,45 @@
-<p>analytics-chart works!</p>
+<div class="analytics-container">
+  <h2>Financial Analytics</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span>Savings Rate</span>
+      <h3>{{ balance$ | async | currency:'JOD' }}</h3>
+      <div class="progress-bg">
+        <div class="progress-bar balance-bar" [style.width.%]="70"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-analysis">
+    <h3>Spending by Category</h3>
+    <div class="category-list">
+      @if (categoriesData$ | async; as cats) {
+        @for (item of cats | keyvalue; track item.key) {
+          <div class="category-item">
+            <div class="cat-info">
+              <span class="cat-name">{{ item.key }}</span>
+              <span class="cat-value">{{ item.value | currency:'JOD' }}</span>
+            </div>
+            <div class="progress-bg">
+              <div class="progress-bar" [style.width.%]="50"></div>
+            </div>
+          </div>
+        }
+      } @else {
+        <p>No data to analyze yet.</p>
+      }
+    </div>
+  </div>
+
+  <div class="ai-insight">
+    <span class="icon">💡</span>
+    <p>
+      @if (isExpenseHigher$ | async) {
+        Your expenses are higher than your income this month. Consider cutting down on non-essential categories.
+      } @else {
+        Great job! You are saving money this month. Keep it up!
+      }
+    </p>
+  </div>
+</div>
