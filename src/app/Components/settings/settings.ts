@@ -18,8 +18,8 @@ export class Settings implements OnInit {
   }
   
   settingsForm = this._fp.group({
-    username: [''],
-    email: [''],
+    username: ['zero'],
+    email: ['zero@example.com'],
     currency: ['JOD'],
     darkMode: [false],
   });

@@ -23,6 +23,36 @@
         <span class="status-indicator online">Active</span>
         
       </div>
+      <div class="btn-Signup">
+        
+        <button class="btn btn-primary"  type="button"  (click)="toggleSignUp()" *ngIf="!isLoggedIn">Sign Up</button>
+        <button class="btn btn-secondary" type="button" (click)="toggleLogin()"*ngIf="!isLoggedIn">Sign In</button>
+        <div *ngIf="showLoginForm" class="login-form">
+          <h3>Sign In</h3>
+          <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+            <input formControlName="username" placeholder="Username" required>
+            <input formControlName="password" type="password" placeholder="Password" required>
+            <button type="submit" class="btn btn-success">Login</button>
+          </form>
+        </div>
+        <div *ngIf="showSignUpForm" class="signup-form">
+          <h3>Sign Up</h3>
+          <form [formGroup]="signinForm" (ngSubmit)="onSignIn()">
+            <input formControlName="username" placeholder="Username" required>
+            <input formControlName="email" type="email" placeholder="Email" required>
+            <input formControlName="password" type="password" placeholder="Password" required>
+            <button type="submit" class="btn btn-success">Register</button>
+          </form>
+        </div>
+      </div>
+      <div *ngIf="isLoggedIn" class="nav-item">
+        <h3>Welcome, {{ loggedInUsername }}!</h3>
+        <button class="btn btn-danger" type="button" (click)="onLogout()">Logout</button>
+        <style>
+           btn-primary
+        </style>
+        
+      </div>
       <div class="nav-item date-display">
         {{ currentDate | date:'fullDate' }}
       </div>

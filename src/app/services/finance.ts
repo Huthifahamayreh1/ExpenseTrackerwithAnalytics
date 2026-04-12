@@ -174,5 +174,37 @@ export class FinanceService {
       date: new Date(item.date)
     }));
   }
-}
+  signUp(username: string, email: string, password: string): Observable<{ success: boolean; message: string }> {
+    if (username && email && password) {
+      if (!this._isBrowser) {
+        return of({ success: false, message: 'Registration not available on server' });
+      }
+      const user = {
+        username: username.trim(),
+        email: email.trim(),
+        password: password.trim()
+      };
+      localStorage.setItem('user', JSON.stringify(user));
+      return of({ success: true, message: 'User registered successfully' });
+    }
+    return of({ success: false, message: 'All fields are required' });
+  }
 
+  isLoggedIn(username: string, password: string): Observable<{ success: boolean; token?: string; message?: string }> {
+    if (!this._isBrowser) {
+      return of({ success: false, message: 'Authentication not available on server' });
+    }
+
+    const userData = localStorage.getItem('user');
+    if (!userData) {
+      return of({ success: false, message: 'No registered user found' });
+    }
+
+    const user = JSON.parse(userData) as { username: string; email: string; password: string };
+    if ((user.username === username || user.email === username) && user.password === password) {
+      return of({ success: true, token: 'fake-token' });
+    }
+
+    return of({ success: false, message: 'Invalid credentials' });
+  }
+}

@@ -99,7 +99,7 @@ export class TransactionList {
           this.transactions$ = this.loadTransactions();
           setTimeout(() => {
             this.ShowSuccessMessage = false;
-          }, 3000);
+          }, 2000);
         }
       });
     }
